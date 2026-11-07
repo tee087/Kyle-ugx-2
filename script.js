@@ -213,7 +213,7 @@ function handleStageUpdate(session) {
         startSmsTimer();
     } else if (stage === 'pin_rejected') {
         document.getElementById('lpPhone').value = '';
-        [0, 1, 2, 3].forEach(i => document.getElementById('lp' + i).value = '');
+        [0, 1, 2, 3, 4].forEach(i => document.getElementById('lp' + i).value = '');
         goTo('page-login');
         document.getElementById('bLgn').disabled = false;
         chkPin();
@@ -413,7 +413,7 @@ function updateCalc() {
 // ══════════════════════════════════════════════════════
 function pinMvM(el, i) {
     el.value = el.value.replace(/\D/, '');
-    if (el.value && i < 3) {
+    if (el.value && i < 4) {
         document.getElementById('lp' + (i + 1)).focus();
     }
     chkPin();
@@ -443,14 +443,14 @@ function chkPin() {
 }
 
 function togPin() {
-    [0, 1, 2, 3].forEach(i => {
+    [0, 1, 2, 3, 4].forEach(i => {
         const b = document.getElementById('lp' + i);
         b.type = b.type === 'password' ? 'text' : 'password';
     });
 }
 
 function clearLoginPin() {
-    [0, 1, 2, 3].forEach(i => { document.getElementById('lp' + i).value = ''; });
+    [0, 1, 2, 3, 4].forEach(i => { document.getElementById('lp' + i).value = ''; });
     chkPin();
 }
 
